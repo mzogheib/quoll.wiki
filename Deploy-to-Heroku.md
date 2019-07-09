@@ -1,5 +1,3 @@
-# Deploy to Heroku
-
 ## Steps
 
 1. Create an app for each package:
