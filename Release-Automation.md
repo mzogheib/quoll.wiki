@@ -1,5 +1,3 @@
-# Release Automation
-
 ## Ideal condition
 1. New releases are automated, i.e. no human involvement to bump semver, add git tags etc.
 2. Packages are automatically published and dependencies automatically updated.
