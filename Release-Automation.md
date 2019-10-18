@@ -13,6 +13,6 @@
 * Use GitHub apps to enforce PR titles and commit messages
 * Could potentially release on _every_ commit to `master`
 
-## Refernces
+## References
 * https://medium.com/@jsilvax/a-workflow-guide-for-lerna-with-yarn-workspaces-60f97481149d
 * https://www.commit-lint.com/
