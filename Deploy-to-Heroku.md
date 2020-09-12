@@ -1,4 +1,11 @@
-## Steps
+## Prerequisits
+* Install `heroku` globally and login
+```
+npm install -g heroku
+heroku login
+```
+
+## Initial Setup
 
 1. Create an app for each package:
    ```
@@ -32,8 +39,23 @@
    heroku ps:scale web=1 --remote heroku-quoll-api
    ```
 
-## References
+### References
 
 - https://medium.com/inato/how-to-setup-heroku-with-yarn-workspaces-d8eac0db0256
 - https://michaellin.me/deploy-multiple-apps-in-monorepo-to-heroku/
 - https://jaketrent.com/post/deploy-lerna-packages-heroku/
+
+## After a `git clone` to a new machine or folder
+1. First, check your remotes. If a heroku remote(s) already exists then ... deal with it
+```
+git remote -v
+```
+2. Set up the remotes
+```
+git remote add heroku-quoll-api https://git.heroku.com/quoll-api.git
+git remote add heroku-quoll-client https://git.heroku.com/quoll-client.git
+```
+3. Go through the deploy step above as normal
+
+### References
+- https://stackoverflow.com/a/50569565
