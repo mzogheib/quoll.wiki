@@ -36,7 +36,7 @@ heroku login
    
    https://elements.heroku.com/buildpacks/mars/create-react-app-buildpack
 
-4. Then add this config variable to each app. Remember to also add any other config (env) variables required to run the app.
+4. Then add this config variable to each app.
    ```
    // in quoll-api
    APP_BASE=packages/api
@@ -45,8 +45,9 @@ heroku login
    // in quoll-client
    APP_BASE=packages/client
    ```
-5. Make some changes and commit them
-6. Deploy to Heroku
+5. Add any other config (env) variables required to run the app. Create React App env variables are prefixed with `REACT_APP_`.
+6. Make some changes and commit them.
+7. Deploy to Heroku.
 
    ```
    # If on master
@@ -58,7 +59,7 @@ heroku login
    git push heroku-quoll-client another-branch:master
    ```
 
-7. For some reason `api` needs to manually start the server...? https://stackoverflow.com/questions/11405826/error-h14-no-web-processes-running-deploy-on-heroku
+8. For some reason `api` needs to manually start the server...? https://stackoverflow.com/questions/11405826/error-h14-no-web-processes-running-deploy-on-heroku.
    ```
    heroku ps:scale web=1 --remote heroku-quoll-api
    ```
@@ -68,6 +69,14 @@ heroku login
 - https://medium.com/inato/how-to-setup-heroku-with-yarn-workspaces-d8eac0db0256
 - https://michaellin.me/deploy-multiple-apps-in-monorepo-to-heroku/
 - https://jaketrent.com/post/deploy-lerna-packages-heroku/
+
+## Force a redeploy
+- Sometimes you may want to redeploy the apps even though no code changes were made.
+- Create an empty commit and deploy.
+```
+git commit --allow-empty -m  "chore: force deploy" --no-verify
+git push heroku-quoll-client master
+```
 
 ## After a `git clone` to a new machine or folder
 1. First, check your remotes. If a heroku remote(s) already exists then ... deal with it
