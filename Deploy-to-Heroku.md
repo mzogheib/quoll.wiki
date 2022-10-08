@@ -36,7 +36,7 @@ heroku login
    
    https://elements.heroku.com/buildpacks/mars/create-react-app-buildpack
 
-4. Then add this config variable to each app
+4. Then add this config variable to each app. Remember to also add any other config (env) variables required to run the app.
    ```
    // in quoll-api
    APP_BASE=packages/api
