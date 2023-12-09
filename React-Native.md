@@ -18,9 +18,13 @@ npx react-native@latest init client_mobile --pm yarn --directory client-mobile
 yarn clean-node-modules
 yarn
 ```
-4. Finally, run the following for the iOS build.
+4. Run the following for the iOS build.
 ```sh
 cd packages/client-mobile/ios
 bundle install
 bundle exec pod install
+```
+5. For Android, make sure all the right tools are installed and at the right version.
+```sh
+npx react-native doctor
 ```
