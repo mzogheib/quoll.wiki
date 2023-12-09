@@ -30,11 +30,21 @@ npx react-native doctor
 ```
 
 # Troubleshooting
-## iOS
-- Sometimes a clean up and re-install helps
+## Clean up
+* iOS
 ```sh
 cd ios
 rm -rf build/ Pods/
 bundle install
 bundle exec pod install
+```
+* Android
+```sh
+cd android
+./gradlew clean
+```
+* NPM
+```sh
+yarn clean-node-modules
+yarn
 ```
