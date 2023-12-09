@@ -28,3 +28,13 @@ bundle exec pod install
 ```sh
 npx react-native doctor
 ```
+
+# Troubleshooting
+## iOS
+- Sometimes a clean up and re-install helps
+```sh
+cd ios
+rm -rf build/ Pods/
+bundle install
+bundle exec pod install
+```
