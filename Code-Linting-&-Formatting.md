@@ -15,5 +15,5 @@ yarn format .
 git config blame.ignoreRevsFile .git-blame-ignore-revs
 ```
 - Then, during a git blame, the formatting commit will be ignored
-- On the left is the recent diff that for the formatting change. But on the right the git blame shows the historical commit that introduced this code.
-<img width="1750" alt="image" src="https://github.com/mzogheib/quoll/assets/10183584/0f7556c0-89c1-4161-87bf-5524ed1a56c7">
+- On the left is a recent diff for adding semicolons. But on the right the git blame shows the historical commit that introduced this code.
+![image](https://github.com/mzogheib/quoll/assets/10183584/70ecaeaa-4c22-4636-9fab-d65798d0e2fc)
