@@ -1,5 +1,6 @@
 # Summary
 - Prettier
+- `client-web` is built with Create React App, which should have all the ESLint packages [out of the box](https://www.npmjs.com/package/eslint-config-react-app). But ESLint throws an error until `eslint-config-react-app` is installed as a dev dependency.
 
 # Bulk formatting
 - Run this command and commit the changes. Change `.` to the directory you wish to format.
