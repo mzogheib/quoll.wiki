@@ -31,6 +31,19 @@ bundle exec pod install
 npx react-native doctor
 ```
 
+# Workspace packages
+* Workspace packages need to be added to `watchFolders` in order to develop locally.
+```js
+// metro.config.js
+const config = {
+  projectRoot: path.resolve(appDir),
+  watchFolders: [
+    path.resolve(appDir, "../../node_modules"),
+    path.resolve(appDir, "../../node_modules/@quoll/your-package"),
+  ],
+};
+```
+
 # Troubleshooting
 ## Clean up
 * iOS
