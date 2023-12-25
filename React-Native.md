@@ -7,11 +7,13 @@
 cd packages
 npx react-native@latest init client_mobile --pm yarn --directory client-mobile
 ```
-2. React Native doesn't work well with hoisted `node_modules` so add this to the `client-mobile` `package.json` file.
-```json
-"workspaces": {
-  "nohoist": ["**"]
-}
+2. To run in a monorepo the following metro config is required. Refer [here](https://metrobundler.dev/docs/configuration/#projectroot).
+```js
+// metro.config.js
+const config = {
+  projectRoot: path.resolve(appDir),
+  watchFolders: [path.resolve(appDir, "../../node_modules")],
+};
 ```
 3. Re-install (from the root directory)
 ```sh
