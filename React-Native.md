@@ -11,7 +11,7 @@ npx react-native@latest init client_mobile --pm yarn --directory client-mobile
 ```js
 // metro.config.js
 const config = {
-  projectRoot: path.resolve(appDir),
+  projectRoot: path.resolve(appDir), // The root of the monorepo
   watchFolders: [path.resolve(appDir, "../../node_modules")],
 };
 ```
