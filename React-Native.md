@@ -7,12 +7,24 @@
 cd packages
 npx react-native@latest init client_mobile --pm yarn --directory client-mobile
 ```
-2. React Native doesn't work well with hoisted `node_modules` so add this to the `client-mobile` `package.json` file.
-```json
-"workspaces": {
-  "nohoist": ["**"]
-}
-```
+2. React Native needs extra care in a monorepo. Do the following:
+
+    - Do not hoist any of its dependencies by adding this to `client-mobile/package.json`
+       ```json
+       "installConfig": {
+         "hoistingLimits": "workspaces"
+       }
+       ```
+    - Watch the root folder in order to import packages from within the monorepo
+       ```js
+       // metro.config.js
+       const config = {
+         watchFolders: [
+           path.resolve(__dirname, "../.."),
+         ],
+       };
+       ```
+
 3. Re-install (from the root directory)
 ```sh
 yarn clean-node-modules
