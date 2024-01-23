@@ -13,10 +13,10 @@
 - Has minimal logic just for managing the UI, e.g. event handlers, navigation etc.
 - No CRUD or application logic - that should be triggered via View Models instead.
 ## View Model
-- Defines application logic that the View layer can trigger.
+- Defines the application logic that the View layer can trigger.
 - Composes CRUD operations from the Model layer.
 ## Model
-- Performs CRUD operations on a given entity.
+- Defines the async CRUD operations on a given entity.
 - Manages the application state while doing these operations, e.g. setting loading indicators, entity values etc.
 ### Store
 - Persists application state to be used across the app.
