@@ -41,6 +41,14 @@ bundle exec pod install
 npx react-native doctor
 ```
 
+# Local development
+## Android
+* If running a local api, e.g. on `http://localhost:3001`, the emulator needs access to that port.
+* See [here](https://linuxcommandlibrary.com/man/adb-reverse) and [here](https://blog.grio.com/2015/07/android-tip-adb-reverse.html).
+```sh
+adb reverse tcp:3001 tcp:3001
+```
+
 # Troubleshooting
 ## Clean up
 * iOS
@@ -60,3 +68,4 @@ cd android
 yarn clean-node-modules
 yarn
 ```
+
