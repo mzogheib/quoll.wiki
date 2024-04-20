@@ -4,4 +4,4 @@
 init-author-name=Your Name
 ``` 
 2. Ensure all commits on `master` align to conventional commit rules (should be automatically enforced already)
-3. Run `yarn release`
+3. Run `yarn release` from the root directory
