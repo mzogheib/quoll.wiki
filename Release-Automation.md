@@ -13,6 +13,12 @@
 * Use GitHub apps to enforce PR titles and commit messages
 * Could potentially release on _every_ commit to `master`
 
+## Publishing via GitHub Actions
+* A workflow can be manually run to run the `learn publish` command
+* For the `lerna publish` command to work correctly it needs access to historical commits and tags.
+* But as described [here](https://github.com/lerna/lerna/issues/2542) `actions/checkout` only checks out the last commit by default. In the absence of tags lerna assumes all packages have changed.
+* It's impossible to know how many commits back the last tags were. So the solution is to checkout _all_ commits and tags.
+
 ## References
 * https://medium.com/@jsilvax/a-workflow-guide-for-lerna-with-yarn-workspaces-60f97481149d
 * https://www.commit-lint.com/
