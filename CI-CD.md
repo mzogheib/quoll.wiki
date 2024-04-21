@@ -1,9 +1,11 @@
 # Steps
 1. Push to `master`
-1. Release PR is raised automatically
-1. Merge the release PR
-1. New versions tagged and packages published
-1. Applications deployed based on new tags
+1. Workflow runs to raise a release PR
+1. Workflow runs to run all tests
+1. If tests pass, can merge the release PR
+1. Workflow runs to create new application and packages and publish applicable packages
+1. If new application tags created, workflow runs to build and push Docker images
+1. If new images created, workflow runs to deploy to cloud
 
 ## `api`
 _Tag trigger: `@quoll/api@*`_
