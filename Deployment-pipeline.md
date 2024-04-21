@@ -12,6 +12,10 @@ _Tag trigger: `@quoll/api@*`_
 2. Publish to Docker repository
 3. Deploy to cloud
 
+### Notes
+* https://github.com/docker/build-push-action
+* See example workflow and specify the input `file: packages/api/Dockerfile`
+
 # Notes
 * Can't use the default `GITHUB_TOKEN` if the intention is to trigger one workflow as a side effect of another, e.g. workflow A creates a git tag then workflow B is triggered on the creation of that tag.
   * See [here](https://docs.github.com/en/actions/using-workflows/triggering-a-workflow#triggering-a-workflow-from-a-workflow). It's intentional.
