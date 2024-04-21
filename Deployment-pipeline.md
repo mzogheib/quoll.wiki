@@ -15,6 +15,7 @@ _Tag trigger: `@quoll/api@*`_
 ### Notes
 * https://github.com/docker/build-push-action
 * See example workflow and specify the input `file: packages/api/Dockerfile`
+* Use the workflow reference for the image tag https://github.com/orgs/community/discussions/26686
 
 # Notes
 * Can't use the default `GITHUB_TOKEN` if the intention is to trigger one workflow as a side effect of another, e.g. workflow A creates a git tag then workflow B is triggered on the creation of that tag.
