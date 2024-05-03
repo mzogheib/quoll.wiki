@@ -10,6 +10,7 @@
 - Instead, authenticate via an [OIDC provider](https://aws.amazon.com/blogs/apn/simplify-and-secure-terraform-workflows-on-aws-with-dynamic-provider-credentials/). Basic steps:
   1. Create the OIDC provider in IAM
   1. Create the role in IAM
+  1. Add permission policies to the role, e.g. permission to create ECR repositories
   1. Add to the role a trust policy that allows Terraform Cloud to assume the role
   1. Add the role's ARN to Terraform Cloud as an env variable
 - Given that this is a one time setup it can be done via the AWS and Terraform UIs
