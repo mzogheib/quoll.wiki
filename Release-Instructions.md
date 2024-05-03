@@ -1,6 +1,6 @@
 # GitHub Actions
 1. Push to `master`.
-2. Manually the "Publish packages" workflow [here](https://github.com/mzogheib/quoll/actions/workflows/publish.yaml). Ensure the branch is `master`.
+2. Manually dispatch the "Publish packages" workflow [here](https://github.com/mzogheib/quoll/actions/workflows/publish.yaml). Ensure the branch is `master`.
 3. The workflow will add git tags and publish to NPM where applicable.
 
 # Locally
