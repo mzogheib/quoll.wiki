@@ -4,7 +4,7 @@
 - Terraform for deploying AWS resources
   - Terraform Cloud for the backend
 
-# Authenticating Terraform + AWS
+# Authenticating Terraform Cloud + AWS
 
 - Avoid long lived AWS keys stored in Terraform Cloud
 - Instead, authenticate via an [OIDC provider](https://aws.amazon.com/blogs/apn/simplify-and-secure-terraform-workflows-on-aws-with-dynamic-provider-credentials/). Basic steps:
