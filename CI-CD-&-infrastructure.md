@@ -35,7 +35,7 @@
           "app.terraform.io:aud": "aws.workload.identity"
         },
         "StringLike": {
-          "app.terraform.io:sub": "organization:<ORGANIZATION>:project:<ORGANIZATION>:workspace:<ORGANIZATION>:run_phase:<RUN-PHASE>"
+          "app.terraform.io:sub": "organization:<ORGANIZATION>:project:<PROJECT>:workspace:<WORKSPACE>:run_phase:<RUN-PHASE>"
         }
       }
     }
