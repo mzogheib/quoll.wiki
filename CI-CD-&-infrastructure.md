@@ -4,21 +4,27 @@
 - Terraform for deploying AWS resources
   - Terraform Cloud for the backend
 
-# Authenticating Terraform Cloud + AWS
+# Authenticating with AWS via Open ID Connect (OIDC)
 
-- Avoid long lived AWS keys stored in Terraform Cloud
-- Instead, authenticate via an [OIDC provider](https://aws.amazon.com/blogs/apn/simplify-and-secure-terraform-workflows-on-aws-with-dynamic-provider-credentials/). Basic steps:
+- Avoid long lived AWS keys stored in Terraform Cloud or GitHub
+- Instead, authenticate via an OIDC provider
+- Basic steps:
   1. Create the OIDC provider in IAM
   1. Create the role in IAM
   1. Add permission policies to the role, e.g. permission to create ECR repositories
-  1. Add a trust policy to the role that allows Terraform Cloud to assume the role
-  1. Add the role's ARN to Terraform Cloud as an env variable
+  1. Add a trust policy to the role that allows the provider to assume the role
+  1. Add the role's ARN to your provider, e.g. as an env variable or workflow input
 - Given that this is a one time setup it can be done via the AWS and Terraform UIs
+- Guides
+  - [Terraform Cloud](https://aws.amazon.com/blogs/apn/simplify-and-secure-terraform-workflows-on-aws-with-dynamic-provider-credentials/)
+  - [GitHub](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services)
 
-## Example trust policy
+## Example trust policies
 
 - Replace all the `<...>` with your values
-- The Terraform values can be wildcards `*` to allow all, e.g. `run_phase:*`
+- The condition values can be wildcards `*` to allow all, e.g. `run_phase:*`
+
+### Terraform
 
 ```json
 {
@@ -36,6 +42,31 @@
         },
         "StringLike": {
           "app.terraform.io:sub": "organization:<ORGANIZATION>:project:<PROJECT>:workspace:<WORKSPACE>:run_phase:<RUN-PHASE>"
+        }
+      }
+    }
+  ]
+}
+```
+
+### GitHub
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::<ACCOUNT-ID>:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+        },
+        "StringLike": {
+          "token.actions.githubusercontent.com:sub": "repo:<ORGANIZATION>/<REPO>:<BRANCH>"
         }
       }
     }
