@@ -103,7 +103,7 @@ _Tag trigger: `@quoll/api@*`_
 ### Run the latest image
 
 1. Log in to EC2 instance via EC2 Instance Connect
-2. Create/update the `.env` and `docker-compose.yml` files in the `app` directory
+2. Create/update the `.env` and `docker-compose.yaml` files in the `app` directory
 3. Get the ECR credentials (it has an IAM role that has the permission to do this)
     ```sh
     aws ecr get-login-password --region <REGION> | docker login --username AWS --password-stdin <AWS_ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com
@@ -116,7 +116,7 @@ _Tag trigger: `@quoll/api@*`_
 5. Run the latest image
     ```sh
     cd app
-    docker-compose up
+    docker-compose up -d
     ```
 
 # Notes
