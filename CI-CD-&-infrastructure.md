@@ -92,7 +92,6 @@ _Tag trigger: `@quoll/api@*`_
 
 1. Build Docker image
 2. Push to Docker repository
-3. Deploy to cloud
 
 ### Notes for build and push Docker image
 
@@ -100,6 +99,20 @@ _Tag trigger: `@quoll/api@*`_
 - See example workflow and specify the input `file: packages/api/Dockerfile`
 - Use the workflow reference for the image tag https://github.com/orgs/community/discussions/26686
 - Parse the git tag from `@quoll/api/0.0.0` to `0.0.0`. Image tags have a [strict syntax](https://ktomk.github.io/pipelines/doc/DOCKER-NAME-TAG.html#tag-name).
+
+### Run the latest image
+
+0. Create the `.env` file in the `app` directory and add all the secrets
+1. Log in to EC2 instance via EC2 Instance Connect
+2. Get the ECR credentials (it has an IAM role that has the permission to do this)
+    ```sh
+    aws ecr get-login-password --region <REGION> | docker login --username AWS --password-stdin <AWS_ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com
+    ```
+3. Pull and run the latest image
+    ```sh
+    docker pull <IMAGE_URI>
+    docker run -d -p 3001:3001 --env-file ~/app/.env <IMAGE_URI>
+    ```
 
 # Notes
 
