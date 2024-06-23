@@ -102,16 +102,21 @@ _Tag trigger: `@quoll/api@*`_
 
 ### Run the latest image
 
-0. Create the `.env` file in the `app` directory and add all the secrets
 1. Log in to EC2 instance via EC2 Instance Connect
-2. Get the ECR credentials (it has an IAM role that has the permission to do this)
+2. Create/update the `.env` and `docker-compose.yml` files in the `app` directory
+3. Get the ECR credentials (it has an IAM role that has the permission to do this)
     ```sh
     aws ecr get-login-password --region <REGION> | docker login --username AWS --password-stdin <AWS_ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com
     ```
-3. Pull and run the latest image
+4. Stop the existing image if running
     ```sh
-    docker pull <IMAGE_URI>
-    docker run -d -p 3001:3001 --env-file ~/app/.env <IMAGE_URI>
+    docker ps # get the id
+    docker stop <ID>
+    ```
+5. Run the latest image
+    ```sh
+    cd app
+    docker-compose up
     ```
 
 # Notes
