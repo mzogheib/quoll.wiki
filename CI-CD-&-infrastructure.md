@@ -3,6 +3,7 @@
 - GitHub Actions for CI/CD
 - Terraform for deploying AWS resources
   - Terraform Cloud for the backend
+  - Source is in another private repo
 
 # Authenticating with AWS via Open ID Connect (OIDC)
 
