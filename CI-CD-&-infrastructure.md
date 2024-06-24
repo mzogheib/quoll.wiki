@@ -111,8 +111,7 @@ _Tag trigger: `@quoll/api@*`_
     ```
 4. Stop the existing image if running
     ```sh
-    docker ps # get the container id
-    docker stop <ID>
+    docker-compose down
     ```
 5. Run the latest image
     ```sh
