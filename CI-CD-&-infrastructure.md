@@ -107,15 +107,15 @@ _Tag trigger: `@quoll/api@*`_
 2. Create/update the `.env`, `docker-compose.yaml` files
 3. Get the ECR credentials (it has an IAM role that has the permission to do this)
     ```sh
-    aws ecr get-login-password --region <REGION> | docker login --username AWS --password-stdin <AWS_ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com
+    aws ecr get-login-password --region <REGION> | sudo docker login --username AWS --password-stdin <AWS_ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com
     ```
 4. Stop the existing image if running
     ```sh
-    docker-compose down
+    sudo docker-compose down
     ```
 5. Run the latest image
     ```sh
-    docker-compose up -d
+    sudo docker-compose up -d
     ```
 
 # Notes
