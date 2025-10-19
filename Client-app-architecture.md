@@ -17,7 +17,7 @@
 - Composes CRUD operations from the Model layer.
 ## Model
 - Defines the async CRUD operations on a given entity.
-- Manages the application state while doing these operations, e.g. setting loading indicators, entity values etc.
+- Manages the application state while doing these operations, e.g. setting loading or error states, entity values etc.
 ### Store
 - Persists application state to be used across the app.
 - Each model has its own store.
